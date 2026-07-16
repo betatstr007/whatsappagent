@@ -8,7 +8,7 @@ const stats = [
   { value: '1,200+', label: 'Businesses Served' },
   { value: '50+', label: 'Punjab Cities' },
   { value: '8.5M+', label: 'Messages Sent' },
-  { value: '4.9★', label: 'Average Rating' },
+  { value: 'Rs. 2M+', label: 'Paid to Affiliates' },
 ]
 
 const features = [
@@ -48,14 +48,24 @@ const features = [
     desc: 'Store customer profiles, purchase history, and custom tags. Segment your audience for laser-targeted campaigns.',
   },
   {
-    icon: '🛒',
-    title: 'WhatsApp Catalog',
-    desc: 'Showcase your products & services inside WhatsApp. Let customers browse and order without leaving the chat.',
+    icon: '🤖',
+    title: 'Conversational AI Bots',
+    desc: 'Go beyond basic keywords. Connect GPT-4o or Claude to generate dynamic, human-like responses (Better than Landbot).',
   },
   {
-    icon: '✨',
-    title: 'AI Template Generator',
-    desc: 'Generate high-converting WhatsApp message templates in Urdu & English using built-in AI — in seconds.',
+    icon: '🛒',
+    title: '1-Click Shopify Sync',
+    desc: 'Instantly integrate your e-commerce store to send automated order tracking and abandoned cart recovery on WhatsApp.',
+  },
+  {
+    icon: '👨‍💻',
+    title: 'Developer API & Webhooks',
+    desc: 'Build custom workflows with our robust APIs and Webhooks. Complete flexibility for enterprise needs (Better than Twilio).',
+  },
+  {
+    icon: '🤝',
+    title: 'Affiliate Creator Hub',
+    desc: 'Join our referral program, get your unique link, access training materials, and earn up to 30% recurring commissions.',
   },
 ]
 
@@ -353,15 +363,15 @@ export default function HomePage() {
                 >
                   🚀 Start Free Trial
                 </Link>
-                <a
-                  href="#demo"
+                <Link
+                  href="/affiliates"
                   className="btn-secondary text-base px-8 py-4 rounded-xl font-bold inline-flex items-center gap-2"
                 >
                   <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm">
-                    ▶
+                    🤝
                   </span>
-                  Watch Demo
-                </a>
+                  Join Affiliate Program
+                </Link>
               </div>
 
               {/* Trust indicators */}

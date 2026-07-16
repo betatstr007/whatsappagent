@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-type NodeType = 'trigger' | 'message' | 'menu' | 'input' | 'condition' | 'action' | 'human';
+type NodeType = 'trigger' | 'message' | 'menu' | 'input' | 'condition' | 'action' | 'human' | 'ai';
 
 interface FlowNode {
   id: string;
@@ -11,6 +11,7 @@ interface FlowNode {
   text?: string;
   buttons?: string[];
   children?: string[];
+  systemPrompt?: string;
 }
 
 const nodeTypeColors: Record<NodeType, { bg: string; border: string; icon: string }> = {
@@ -21,6 +22,7 @@ const nodeTypeColors: Record<NodeType, { bg: string; border: string; icon: strin
   condition: { bg: 'bg-[#EC4899]/10', border: 'border-[#EC4899]/30', icon: '🔀' },
   action: { bg: 'bg-[#06B6D4]/10', border: 'border-[#06B6D4]/30', icon: '⚙️' },
   human: { bg: 'bg-orange-500/10', border: 'border-orange-500/30', icon: '👤' },
+  ai: { bg: 'bg-[#9333EA]/10', border: 'border-[#9333EA]/30', icon: '🤖' },
 };
 
 const templates: Record<string, { label: string; emoji: string; nodes: FlowNode[]; branches: { id: string; label: string; color: string; nodes: FlowNode[] }[] }> = {
@@ -134,10 +136,36 @@ const templates: Record<string, { label: string; emoji: string; nodes: FlowNode[
         ]
       },
     ]
+  },
+  ai_assistant: {
+    label: 'AI Sales Assistant',
+    emoji: '🤖',
+    nodes: [
+      { id: 'start', type: 'trigger', label: 'Welcome Message', text: 'Hi! I am the AI Sales Assistant. 🤖\nHow can I help you discover our products?', buttons: ['🗣️ Chat with AI', '📞 Talk to Human'] },
+      { id: 'menu', type: 'menu', label: 'Route Query', text: 'Select an option:', buttons: ['🗣️ Chat with AI', '📞 Talk to Human'] },
+    ],
+    branches: [
+      {
+        id: 'ai_chat',
+        label: '🗣️ Chat with AI',
+        color: '#9333EA',
+        nodes: [
+          { id: 'ai_node', type: 'ai', label: 'OpenAI Assistant', text: 'Connecting to AI...', systemPrompt: 'You are a helpful sales assistant. Answer questions about the product catalog.' },
+        ]
+      },
+      {
+        id: 'human',
+        label: '📞 Talk to Human',
+        color: '#F59E0B',
+        nodes: [
+          { id: 'human_handover', type: 'human', label: 'Support Team', text: 'Transferring you to a live agent...' },
+        ]
+      },
+    ]
   }
 };
 
-const TEMPLATE_KEYS = ['restaurant', 'medical', 'realestate'] as const;
+const TEMPLATE_KEYS = ['restaurant', 'medical', 'realestate', 'ai_assistant'] as const;
 type TemplateKey = typeof TEMPLATE_KEYS[number];
 
 interface NodeCardProps {
@@ -257,18 +285,19 @@ export default function ChatbotPage() {
               { key: 'medical', label: 'Appointment Bot', emoji: '🏥', desc: 'Booking, prescriptions' },
               { key: 'realestate', label: 'Real Estate Bot', emoji: '🏠', desc: 'Browse listings, agents' },
               { key: 'leadgen', label: 'Lead Gen Bot', emoji: '🎯', desc: 'Capture & qualify leads' },
+              { key: 'ai_assistant', label: 'AI Sales Assistant', emoji: '🤖', desc: 'NLP Conversational Bot' },
               { key: 'custom', label: 'Custom Bot', emoji: '🔧', desc: 'Build from scratch' },
             ].map((t) => (
               <button
                 key={t.key}
                 onClick={() => {
-                  if (t.key === 'restaurant' || t.key === 'medical' || t.key === 'realestate') {
+                  if (t.key === 'restaurant' || t.key === 'medical' || t.key === 'realestate' || t.key === 'ai_assistant') {
                     setActiveTemplate(t.key as TemplateKey);
                     setSelectedNodeId('start');
                   }
                 }}
                 className={`w-full text-left px-3 py-2.5 rounded-xl transition-all ${
-                  activeTemplate === t.key && (t.key === 'restaurant' || t.key === 'medical' || t.key === 'realestate')
+                  activeTemplate === t.key && (t.key === 'restaurant' || t.key === 'medical' || t.key === 'realestate' || t.key === 'ai_assistant')
                     ? 'bg-[#25D366]/10 border border-[#25D366]/20'
                     : 'hover:bg-white/5 border border-transparent'
                 }`}
@@ -410,7 +439,7 @@ export default function ChatbotPage() {
               </div>
 
               {/* Quick Reply Buttons */}
-              {selectedNode.buttons && (
+              {selectedNode.buttons && selectedNode.type !== 'ai' && (
                 <div>
                   <label className="text-[10px] font-bold text-gray-600 uppercase tracking-wider block mb-1.5">Quick Reply Buttons</label>
                   <div className="space-y-1.5">
@@ -426,6 +455,25 @@ export default function ChatbotPage() {
                     <button className="w-full py-1.5 rounded-lg border border-dashed border-white/10 text-xs text-gray-600 hover:border-[#25D366]/30 hover:text-[#25D366] transition-colors">
                       + Add Button
                     </button>
+                  </div>
+                </div>
+              )}
+
+              {/* AI Settings */}
+              {selectedNode.type === 'ai' && (
+                <div>
+                  <label className="text-[10px] font-bold text-gray-600 uppercase tracking-wider block mb-1.5">System Prompt (LLM Instruction)</label>
+                  <textarea
+                    rows={6}
+                    className="w-full bg-[#9333EA]/5 border border-[#9333EA]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#9333EA] resize-none leading-relaxed"
+                    defaultValue={selectedNode.systemPrompt ?? 'You are a helpful assistant.'}
+                  />
+                  <div className="mt-3 flex items-center justify-between">
+                    <span className="text-xs text-gray-400 font-medium">Model</span>
+                    <select className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-xs text-white focus:outline-none">
+                      <option>GPT-4o</option>
+                      <option>Claude 3.5 Sonnet</option>
+                    </select>
                   </div>
                 </div>
               )}
