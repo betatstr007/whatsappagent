@@ -141,6 +141,22 @@ function NewCampaignModal({ onClose }: ModalProps) {
                     </button>
                   ))}
                 </div>
+                
+                {/* Urdu AI Generator CTA */}
+                <div className="mt-4 p-4 rounded-xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/5 relative overflow-hidden group cursor-pointer hover:bg-[#8B5CF6]/10 transition-colors">
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
+                  <div className="flex gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] flex items-center justify-center text-lg shrink-0">
+                      ✨
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-[#A78BFA]">Generate with Urdu AI</h4>
+                      <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+                        Let AI write a high-converting broadcast in Roman Urdu or Native Urdu.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           )}

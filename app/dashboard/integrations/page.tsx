@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingCart, LayoutDashboard, Link2, CheckCircle2, Search, ArrowRight } from 'lucide-react';
+import { ShoppingCart, LayoutDashboard, Link2, CheckCircle2, Search, ArrowRight, Wallet, CreditCard } from 'lucide-react';
 
 const integrations = [
   {
@@ -35,6 +35,42 @@ const integrations = [
     category: 'CRM',
     description: 'Connect Salesforce to manage WhatsApp communications with leads.',
     icon: Link2,
+    status: 'available',
+    popular: false,
+  },
+  {
+    id: 5,
+    name: 'EasyPaisa',
+    category: 'Payment Gateway',
+    description: 'Accept payments directly in WhatsApp via EasyPaisa.',
+    icon: Wallet,
+    status: 'available',
+    popular: true,
+  },
+  {
+    id: 6,
+    name: 'JazzCash',
+    category: 'Payment Gateway',
+    description: 'Receive instant JazzCash payments from your customers.',
+    icon: Wallet,
+    status: 'available',
+    popular: true,
+  },
+  {
+    id: 7,
+    name: 'SadaPay',
+    category: 'Payment Gateway',
+    description: 'Seamless SadaPay integrations for modern businesses.',
+    icon: CreditCard,
+    status: 'available',
+    popular: false,
+  },
+  {
+    id: 8,
+    name: 'NayaPay',
+    category: 'Payment Gateway',
+    description: 'Process NayaPay transactions securely inside your chatbots.',
+    icon: CreditCard,
     status: 'available',
     popular: false,
   },

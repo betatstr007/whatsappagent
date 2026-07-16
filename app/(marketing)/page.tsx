@@ -14,8 +14,8 @@ const stats = [
 const features = [
   {
     icon: '📣',
-    title: 'Bulk WhatsApp Campaigns',
-    desc: 'Send personalised messages to thousands of contacts with one click. Schedule broadcasts for optimal delivery.',
+    title: 'Urdu AI Copywriter',
+    desc: 'Generate highly engaging WhatsApp broadcast messages in Roman Urdu and Native Urdu with our built-in AI to maximize conversions.',
   },
   {
     icon: '🤖',
@@ -64,8 +64,8 @@ const features = [
   },
   {
     icon: '🤝',
-    title: 'Affiliate Creator Hub',
-    desc: 'Join our referral program, get your unique link, access training materials, and earn up to 30% recurring commissions.',
+    title: 'White-Label Agency Portal',
+    desc: 'Digital Marketers: Don\'t build your own software! Buy credits wholesale, create sub-accounts, and resell ViralSpike to your clients under your own brand.',
   },
 ]
 
@@ -364,13 +364,13 @@ export default function HomePage() {
                   🚀 Start Free Trial
                 </Link>
                 <Link
-                  href="/affiliates"
+                  href="/agency"
                   className="btn-secondary text-base px-8 py-4 rounded-xl font-bold inline-flex items-center gap-2"
                 >
                   <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm">
-                    🤝
+                    🏢
                   </span>
-                  Join Affiliate Program
+                  White-Label Reseller Portal
                 </Link>
               </div>
 
